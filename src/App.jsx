@@ -7,6 +7,7 @@ const profile = {
   linkedin: 'https://www.linkedin.com/in/divya/',
   github: '',
 };
+const assetPath = path => `${import.meta.env.BASE_URL}${path}`;
 const skills = ['Python', 'C', 'C++', 'Java', 'Artificial Intelligence', 'Machine Learning', 'MySQL', 'Data Structures', 'DBMS', 'Pandas', 'Google Colab', 'VS Code', 'HTML', 'CSS', 'JavaScript', 'Scikit-learn', 'TF-IDF', 'Cosine Similarity', 'React.js', 'Vite', 'Tailwind CSS', 'Framer Motion'];
 const projects = [
   { n: '01', name: 'Transportation Network Optimization', kind: 'Data & Optimization', about: 'Explores route optimization, congestion reduction, and transport data organization to support more efficient travel.', topics: ['Route optimization', 'Congestion reduction', 'Transport data'], stack: ['Python', 'DBMS'], icon: 'route' },
@@ -88,7 +89,7 @@ function CinematicIntro({ onExplore, onSkip }) {
     <div className="intro-content">
       <motion.div className="intro-photo-halo" initial={{ scale: .7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: reducedMotion ? .12 : 1.5, ease: [.2, .8, .2, 1] }}>
         <div className="intro-photo-ring">
-          <motion.img src="/profile-photo.jpg" alt="Divya Bharathi" className="intro-photo" initial={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(14px)', scale: .84 }} animate={{ clipPath: 'circle(72% at 50% 50%)', filter: 'blur(0px)', scale: 1 }} transition={{ duration: reducedMotion ? .12 : 2.1, delay: reducedMotion ? 0 : .35, ease: [.22, 1, .36, 1] }}/>
+          <motion.img src={assetPath('profile-photo.jpg')} alt="Divya Bharathi" className="intro-photo" initial={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(14px)', scale: .84 }} animate={{ clipPath: 'circle(72% at 50% 50%)', filter: 'blur(0px)', scale: 1 }} transition={{ duration: reducedMotion ? .12 : 2.1, delay: reducedMotion ? 0 : .35, ease: [.22, 1, .36, 1] }}/>
         </div>
       </motion.div>
       <div className="intro-copy">
@@ -172,11 +173,11 @@ export default function App() {
           <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.15,duration:.7}}>Hi, I’m<br/><span className="name-highlight">Divya Bharathi.</span></motion.h1>
           <p className="hero-intro">A Computer and Communication Engineering student passionate about turning ideas into useful software through code, data, and intelligent systems.</p>
           <div className="role-line"><span className="role-label">CURRENTLY EXPLORING</span><span className="typing">{typed}<i/></span></div>
-          <div className="hero-buttons"><a className="button button-primary" href="/Divya-Bharathi-Resume.pdf" download><Download size={17}/> Download resume</a><a className="button button-outline" href="#contact">Contact me <ArrowDownRight size={17}/></a></div>
+          <div className="hero-buttons"><a className="button button-primary" href={assetPath('Divya-Bharathi-Resume.pdf')} download><Download size={17}/> Download resume</a><a className="button button-outline" href="#contact">Contact me <ArrowDownRight size={17}/></a></div>
           <div className="hero-social"><span>FIND ME ON</span><IconLink href={profile.linkedin} label="LinkedIn"><span className="linkedin-mark">in</span></IconLink><IconLink href={profile.github} label="GitHub"><Code2 size={17}/></IconLink></div>
         </div>
         <motion.div className="hero-visual" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.18}}>
-          <div className="visual-grid"/><div className="portrait-frame">{photoMissing ? <div className="portrait-placeholder"><span>DB</span><small>ADD PROFILE PHOTO</small></div> : <img className="profile-photo" src="/profile-photo.jpg" alt="Divya Bharathi" onError={() => setPhotoMissing(true)}/>}<div className="portrait-caption"><span className="caption-line"/> DIVYA BHARATHI</div></div>
+          <div className="visual-grid"/><div className="portrait-frame">{photoMissing ? <div className="portrait-placeholder"><span>DB</span><small>ADD PROFILE PHOTO</small></div> : <img className="profile-photo" src={assetPath('profile-photo.jpg')} alt="Divya Bharathi" onError={() => setPhotoMissing(true)}/>}<div className="portrait-caption"><span className="caption-line"/> DIVYA BHARATHI</div></div>
           <div className="floating-note note-top"><span className="note-icon"><Code2 size={18}/></span><span><b>Curious by nature</b><small>Building every day</small></span></div>
           <div className="floating-note note-bottom"><span className="note-icon lavender"><Sparkles size={18}/></span><span><b>Engineering student</b><small>2024 — 2028</small></span></div>
           <span className="visual-spark spark-a">✳</span><span className="visual-spark spark-b">✳</span>

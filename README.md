@@ -17,3 +17,8 @@ npm run preview
 ```
 
 The public directory contains the profile photo and downloadable resume used by the site.
+
+## Live site
+
+GitHub Actions builds and publishes the portfolio to GitHub Pages at:
+https://divyamahesh0048-hue.github.io/project_11/
